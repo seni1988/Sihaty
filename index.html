@@ -402,7 +402,7 @@ document.getElementById("note").innerHTML=t.note;
 document.getElementById("foot").textContent=t.foot;
 var btns=document.querySelectorAll(".langs button");for(var i=0;i<btns.length;i++){btns[i].className=btns[i].getAttribute("data-lang")===lang?"on":"";}
 renderPro();cmpBar();
-var bcs=document.querySelectorAll(".brandChip");for(var m=0;m<bcs.length;m++){(function(c){c.onclick=function(){var i=parseInt(c.getAttribute("data-bi"),10);brand=i<0?"all":BRANDS[i].name;render();document.getElementById("brandsTitle").scrollIntoView({behavior:"smooth",block:"start"});};})(bcs[m]);}
+var bcs=document.querySelectorAll(".brandChip");for(var m=0;m<bcs.length;m++){(function(c){c.onclick=function(){var i=parseInt(c.getAttribute("data-bi"),10);brand=i<0?"all":BRANDS[i].name;q="";cat="all";var si=document.getElementById("search");if(si)si.value="";render();document.getElementById("resultCount").scrollIntoView({behavior:"smooth",block:"start"});};})(bcs[m]);}
 var cs=document.querySelectorAll(".chip");for(var j=0;j<cs.length;j++){(function(c){c.onclick=function(){cat=c.getAttribute("data-cat");render();};})(cs[j]);}
 }
 var lb=document.querySelectorAll(".langs button");for(var i=0;i<lb.length;i++){(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");render();};})(lb[i]);}
