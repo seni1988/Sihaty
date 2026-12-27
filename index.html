@@ -4,7 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- sihaty-fix-2026-12-27-2 product-detail-tap -->
+<!-- sihaty-fix-2026-12-27-3 self-healing-boot -->
+<script>
+/* Self-healing boot: if the main script ever dies (e.g. a stale cached
+   page), reload once with a cache-busting address instead of blank. */
+window.__sihatyBoot=setTimeout(function(){
+  try{
+    var g=document.getElementById("grid");
+    if(g&&g.children.length>0)return;
+    var tried=false;
+    try{tried=sessionStorage.getItem("sihaty-boot-retry")==="1";}catch(e){}
+    if(!tried&&location.protocol.indexOf("http")===0){
+      try{sessionStorage.setItem("sihaty-boot-retry","1");}catch(e){}
+      location.replace(location.pathname+"?v="+Date.now());
+    }else if(g){
+      g.innerHTML='<div class="card"><h3>🌿 صحتي Sihaty</h3><p>حدث خطأ في التحميل. اضغط لإعادة المحاولة.</p><button type="button" class="detailBtn" onclick="location.replace(location.pathname+\'?v=\'+Date.now())">إعادة التحميل · Reload</button></div>';
+    }
+  }catch(e){}
+},3500);
+</script>
 <title>صحتي Sihaty — Healthy food in Algeria</title>
 <meta name="description" content="Sihaty صحتي — Algerian healthy food brands and products in Arabic, French and English, with characteristics and market analysis.">
 <meta property="og:type" content="website">
@@ -223,8 +241,8 @@ body.pmOpen{overflow:hidden}
 </nav>
 <header class="hero">
 <span class="leaf">🌿</span>
-<h1 id="h1"></h1>
-<p class="tag" id="tagline"></p>
+<h1 id="h1">أكل صحي في الجزائر، بدون حيرة.</h1>
+<p class="tag" id="tagline">🌿 صحتي Sihaty — 69 منتجاً جزائرياً</p>
 <div class="badges" id="badges"></div><div class="stats" id="stats"></div>
 </header>
 <div class="controls">
@@ -245,7 +263,7 @@ body.pmOpen{overflow:hidden}
 <p class="sub" id="howSub"></p>
 <div class="grid" id="howGrid"></div>
 <h2 id="faqTitle"></h2><div id="faq"></div><div class="note" id="note"></div>
-<footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿<br><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a><br><small id="sihatyVersion">Sihaty v2026.12.27.2 · product list tap fix</small><br><small>Product photos and logos belong to their respective brands and are shown for identification only. · صور المنتجات ملك لعلاماتها وتُعرض للتعريف فقط.</small></footer>
+<footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿<br><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a><br><small id="sihatyVersion">Sihaty v2026.12.27.3 · product list fix</small><br><small>Product photos and logos belong to their respective brands and are shown for identification only. · صور المنتجات ملك لعلاماتها وتُعرض للتعريف فقط.</small></footer>
 </main>
 <div id="productModal" role="dialog" aria-modal="true" aria-hidden="true"><div class="pmBackdrop" id="pmBackdrop"></div><div class="pmPanel" id="pmPanel"><button type="button" class="pmClose" id="pmClose" aria-label="Close">✕</button><div id="pmBody"></div></div></div>
 <div id="cmpBar"></div>
