@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- sihaty-fix-2026-12-27-2 product-detail-tap -->
 <title>صحتي Sihaty — Healthy food in Algeria</title>
 <meta name="description" content="Sihaty صحتي — Algerian healthy food brands and products in Arabic, French and English, with characteristics and market analysis.">
 <meta property="og:type" content="website">
@@ -140,14 +142,14 @@ footer{text-align:center;color:var(--muted);margin-top:60px}footer a{color:var(-
 
 /* Product detail + floating cards */
 @keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-6px) rotate(.35deg)}}
-#grid .productCard{cursor:pointer;animation:cardFloat 5.2s ease-in-out infinite;will-change:transform}
+#grid .productCard{cursor:pointer;animation:cardFloat 5.2s ease-in-out infinite;will-change:transform;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #grid .productCard:nth-child(2n){animation-delay:-1.3s}
 #grid .productCard:nth-child(3n){animation-delay:-2.6s}
 #grid .productCard:nth-child(4n){animation-delay:-3.9s}
 #grid .productCard:hover,#grid .productCard:active,#grid .productCard:focus-visible{animation-play-state:paused;border-color:var(--green);box-shadow:0 16px 34px rgba(0,0,0,.35)}
 #grid .productCard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.detailBtn{display:inline-block;margin-top:12px;margin-inline-start:8px;background:var(--gold);color:#2a1d00;border:0;font:inherit;font-weight:900;border-radius:999px;padding:7px 15px;cursor:pointer}
-#productModal{position:fixed;inset:0;z-index:90;display:none}
+.detailBtn{display:inline-block;position:relative;z-index:3;min-height:44px;margin-top:12px;margin-inline-start:8px;background:var(--gold);color:#2a1d00;border:0;font:inherit;font-weight:900;border-radius:999px;padding:10px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#productModal{position:fixed;inset:0;z-index:999;display:none}
 #productModal.open{display:block}
 .pmBackdrop{position:absolute;inset:0;background:rgba(2,10,5,.78);backdrop-filter:blur(4px)}
 .pmPanel{position:absolute;inset-inline:0;bottom:0;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(165deg,#123c24,#081c10);border-top:2px solid var(--green);border-radius:26px 26px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.55)}
@@ -243,8 +245,10 @@ body.pmOpen{overflow:hidden}
 <p class="sub" id="howSub"></p>
 <div class="grid" id="howGrid"></div>
 <h2 id="faqTitle"></h2><div id="faq"></div><div class="note" id="note"></div>
-<footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿<br><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a><br><small>Product photos and logos belong to their respective brands and are shown for identification only. · صور المنتجات ملك لعلاماتها وتُعرض للتعريف فقط.</small></footer>
+<footer>🌿 صحتي Sihaty · <span id="foot"></span><br><a href="./">seni1988</a> · 🇩🇿<br><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a><br><small id="sihatyVersion">Sihaty v2026.12.27.2 · product list tap fix</small><br><small>Product photos and logos belong to their respective brands and are shown for identification only. · صور المنتجات ملك لعلاماتها وتُعرض للتعريف فقط.</small></footer>
 </main>
+<div id="productModal" role="dialog" aria-modal="true" aria-hidden="true"><div class="pmBackdrop" id="pmBackdrop"></div><div class="pmPanel" id="pmPanel"><button type="button" class="pmClose" id="pmClose" aria-label="Close">✕</button><div id="pmBody"></div></div></div>
+<div id="cmpBar"></div>
 <script>
 var T={
 ar:{dir:"rtl",h1:'أكل صحي في <span class="g">الجزائر</span>،<br>بدون <span class="y">حيرة</span>.',tag:"صحتي يساعدك تختار العلامات والمنتجات الغذائية الصحية في السوق الجزائري — بخصائص واضحة ونقاط صحية بسيطة، بالعربية والفرنسية والإنجليزية.",badges:["🇩🇿 <b>علامات جزائرية</b>","🌿 <b>نقاط صحية /100</b>","🔍 <b>خصائص كل منتج</b>","🗣️ <b>3 لغات</b>"],search:"ابحث عن علامة أو منتج…",all:"الكل",brands:"العلامات والمنتجات",brandsSub:"نقاط صحتي تقدير تحريري حسب نوع المنتج وخصائصه — تحقق دائماً من الملصق.",market:"تحليل السوق الجزائري",marketSub:"كيف يبدو سوق الغذاء الصحي في الجزائر؟",how:"كيف تختار الصحي؟",howSub:"قواعد بسيطة عند الشراء من المحل أو السوق.",note:"<b>تنبيه صادق:</b> صحتي دليل إرشادي، ليس طبيباً. النقاط تقديرية حسب فئة المنتج، والتركيبة تختلف بين المنتجات. اقرأ الملصق دائماً: السكر، الملح، الدهون، والمكونات.",foot:"صنع في الجزائر، بحب",score:"نقطة صحتي"},
@@ -292,7 +296,7 @@ p.stats[0][0]=String(B.length);document.getElementById("stats").innerHTML=p.stat
 var sorted=B.slice().sort(function(a,b){return b[3]-a[3]});
 var medals=["🥇","🥈","🥉"];
 document.getElementById("topTitle").textContent=p.top;document.getElementById("topSub").textContent=p.topSub;
-document.getElementById("podium").innerHTML=sorted.slice(0,3).map(function(b,i){return '<div class="card productCard" tabindex="0" role="button" data-idx="'+B.indexOf(b)+'"><div class="medal">'+medals[i]+'</div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+' · '+b[3]+'/100</div><p>'+b[4][lang]+'</p></div>'}).join("");
+document.getElementById("podium").innerHTML=sorted.slice(0,3).map(function(b,i){return '<div class="card productCard" tabindex="0" role="button" data-idx="'+B.indexOf(b)+'" onclick="sihatyCardTap(event,'+B.indexOf(b)+')"><div class="medal">'+medals[i]+'</div><h3>'+b[0]+' '+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+' · '+b[3]+'/100</div><p>'+b[4][lang]+'</p></div>'}).join("");
 document.getElementById("tableTitle").textContent=p.table;document.getElementById("tableSub").textContent=p.tableSub;
 document.getElementById("cmp").innerHTML="<tr>"+p.cols.map(function(c){return "<th>"+c+"</th>"}).join("")+"</tr>"+sorted.map(function(b){return "<tr><td>"+b[0]+" "+b[1]+"</td><td>"+CATS[b[2]][lang]+"</td><td><b>"+b[3]+"</b>/100</td><td>"+p.verdict(b[3])+"</td></tr>"}).join("");
 document.getElementById("faqTitle").textContent=p.faq;
@@ -412,7 +416,7 @@ Object.assign(CONTACT,{"Ramy — Jus":"+213 23 86 23 60","El Mordjene — Pâte 
 var CMP=new Set();
 var CMP_T={ar:["⚖️ قارن","✓ في المقارنة","اختر حتى 3 منتجات للمقارنة","⚖️ قارن الآن","مسح","⚖️ مقارنة المنتجات","🏆 الأصح","النقطة الصحية","السعر","الفئة","المحتوى (100غ/مل)"],fr:["⚖️ Comparer","✓ Dans la comparaison","Choisissez jusqu'à 3 produits","⚖️ Comparer maintenant","Effacer","⚖️ Comparaison des produits","🏆 Le plus sain","Score santé","Prix","Catégorie","Contenu (100 g/ml)"],en:["⚖️ Compare","✓ In comparison","Pick up to 3 products to compare","⚖️ Compare now","Clear","⚖️ Product comparison","🏆 Healthiest","Health score","Price","Category","Content (100 g/ml)"]};
 function cmpBar(){
-var bar=document.getElementById("cmpBar"),t=CMP_T[lang];
+var bar=document.getElementById("cmpBar"),t=CMP_T[lang];if(!bar)return;
 if(CMP.size===0){bar.style.display="none";return;}
 bar.style.display="flex";
 bar.innerHTML="<b>⚖️ "+Array.from(CMP).join("  vs  ")+" ("+CMP.size+"/3)</b>"+
@@ -502,23 +506,24 @@ function fillProduct(idx){
   +(others.length?'<div class="pmSame">'+others.map(function(x){var c2=x[3]>=75?"hi":x[3]>=50?"mid":"lo";return '<button type="button" class="pmSameBtn" data-idx="'+B.indexOf(x)+'"><span>'+iconFor(x)+'</span><span>'+escH(x[1])+'<br><small class="cat">'+CATS[x[2]][lang]+'</small></span><span class="score '+c2+'">'+x[3]+'/100</span></button>';}).join("")+'</div>':'<p class="sub">'+d.noSame+'</p>')
   +'</div>';
  document.getElementById("pmBody").innerHTML=it(hero)+it(rows)+it(content)+it(chars)+it(tags)+it(same);
- document.getElementById("pmClose").setAttribute("aria-label",d.close);
+ var _pc=document.getElementById("pmClose");if(_pc)_pc.setAttribute("aria-label",d.close);
  var sb=document.querySelectorAll(".pmSameBtn");
  for(var i=0;i<sb.length;i++){(function(btn){btn.onclick=function(){fillProduct(parseInt(btn.getAttribute("data-idx"),10));document.getElementById("pmPanel").scrollTop=0;};})(sb[i]);}
 }
 function openProduct(idx){
  fillProduct(idx);
- var m=document.getElementById("productModal");m.className="open";m.setAttribute("aria-hidden","false");
+ var m=document.getElementById("productModal");if(!m)return;m.className="open";m.style.display="block";m.setAttribute("aria-hidden","false");
  document.body.className=(document.body.className+" pmOpen").trim();
  document.getElementById("pmPanel").scrollTop=0;
- document.getElementById("pmClose").focus();
+ var _c=document.getElementById("pmClose");if(_c&&_c.focus){try{_c.focus({preventScroll:true});}catch(err){}}
 }
 function closeProduct(){
- var m=document.getElementById("productModal");m.className="";m.setAttribute("aria-hidden","true");
+ var m=document.getElementById("productModal");if(m){m.className="";m.style.display="none";m.setAttribute("aria-hidden","true");}
  document.body.className=document.body.className.replace(/\bpmOpen\b/g,"").trim();pmIdx=-1;
 }
 document.addEventListener("click",function(e){
  if(!e.target.closest)return;
+ var db=e.target.closest(".detailBtn");if(db){openProduct(parseInt(db.getAttribute("data-idx"),10));return;}
  if(e.target.closest(".cmpBtn")||e.target.closest("a.call"))return;
  var card=e.target.closest(".productCard");
  if(card){openProduct(parseInt(card.getAttribute("data-idx"),10));}
@@ -527,8 +532,9 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape")closeProduct();
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("productCard")){e.preventDefault();openProduct(parseInt(e.target.getAttribute("data-idx"),10));}
 });
-document.getElementById("pmClose").onclick=closeProduct;
-document.getElementById("pmBackdrop").onclick=closeProduct;
+var _pmc=document.getElementById("pmClose");if(_pmc)_pmc.onclick=closeProduct;
+var _pmb=document.getElementById("pmBackdrop");if(_pmb)_pmb.onclick=closeProduct;
+function sihatyCardTap(e,idx){if(e&&e.target&&e.target.closest&&(e.target.closest(".cmpBtn")||e.target.closest("a.call")||e.target.closest(".detailBtn")))return;openProduct(idx);}
 
 function render(){
 var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
@@ -551,7 +557,7 @@ document.getElementById("brandsSub").textContent=t.brandsSub+" "+CONTENT_T[lang]
 document.getElementById("grid").innerHTML=list.map(function(b){
 var cls=b[3]>=75?"hi":b[3]>=50?"mid":"lo";
 var lg=LOGO[b[1]]||[b[1],"#159947"];var ct=CONTENT_T[lang];
-return '<div class="card productCard" tabindex="0" role="button" data-idx="'+B.indexOf(b)+'" aria-label="'+escH(b[1])+'">'+(IMG[b[1]]?'<div class="pwrap"><img class="pimg" loading="lazy" src="'+IMG[b[1]]+'" alt="'+b[1].replace(/"/g,"&quot;")+'" onerror="this.style.display=\'none\'">'+medallion(b)+'</div>':'')+'<div class="top">'+(IMG[b[1]]?'':medallion(b))+(LOGOIMG[b[1]]?'<img class="logoImg" loading="lazy" src="'+LOGOIMG[b[1]]+'" alt="'+b[1].replace(/"/g,"&quot;")+' logo" onerror="this.outerHTML=\'<span class=&quot;logoBadge&quot; style=&quot;background:'+lg[1]+'&quot;>'+lg[0]+'</span>\'">':'<span class="logoBadge" style="background:'+lg[1]+'">'+lg[0]+'</span>')+'<span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div><span class="price">💰 '+ct[0]+': '+(PRICE[b[1]]||"—")+'</span>'+(CONTACT[b[1]]?'<a class="call" href="tel:'+CONTACT[b[1]].replace(/[^+0-9]/g,"")+'">'+CALL_T[lang][0]+' '+CONTACT[b[1]]+'</a>':'<span class="nocall">📞 '+CALL_T[lang][1]+'</span>')+'<button type="button" class="cmpBtn'+(CMP.has(b[1])?" on":"")+'" data-name="'+b[1].replace(/"/g,"&quot;")+'">'+(CMP.has(b[1])?CMP_T[lang][1]:CMP_T[lang][0])+'</button><button type="button" class="detailBtn" data-idx="'+B.indexOf(b)+'">'+DETAIL_T[lang].details+'</button></div><div class="content"><b>🧾 '+ct[1]+'</b><div class="nutri">'+(CONTENT[b[1]]||[]).map(function(n){return '<span>'+n[0]+': <b>'+n[1]+'</b></span>'}).join("")+'</div></div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
+return '<div class="card productCard" tabindex="0" role="button" data-idx="'+B.indexOf(b)+'" onclick="sihatyCardTap(event,'+B.indexOf(b)+')" aria-label="'+escH(b[1])+'">'+(IMG[b[1]]?'<div class="pwrap"><img class="pimg" loading="lazy" src="'+IMG[b[1]]+'" alt="'+b[1].replace(/"/g,"&quot;")+'" onerror="this.style.display=\'none\'">'+medallion(b)+'</div>':'')+'<div class="top">'+(IMG[b[1]]?'':medallion(b))+(LOGOIMG[b[1]]?'<img class="logoImg" loading="lazy" src="'+LOGOIMG[b[1]]+'" alt="'+b[1].replace(/"/g,"&quot;")+' logo" onerror="this.outerHTML=\'<span class=&quot;logoBadge&quot; style=&quot;background:'+lg[1]+'&quot;>'+lg[0]+'</span>\'">':'<span class="logoBadge" style="background:'+lg[1]+'">'+lg[0]+'</span>')+'<span class="score '+cls+'">'+t.score+' '+b[3]+'/100</span></div><h3>'+b[1]+'</h3><div class="cat">'+CATS[b[2]][lang]+'</div><p>'+b[4][lang]+'</p><div class="tags">'+b[5].map(function(x){return '<span class="tag2">'+x+'</span>'}).join("")+'</div><div><span class="price">💰 '+ct[0]+': '+(PRICE[b[1]]||"—")+'</span>'+(CONTACT[b[1]]?'<a class="call" href="tel:'+CONTACT[b[1]].replace(/[^+0-9]/g,"")+'">'+CALL_T[lang][0]+' '+CONTACT[b[1]]+'</a>':'<span class="nocall">📞 '+CALL_T[lang][1]+'</span>')+'<button type="button" class="cmpBtn'+(CMP.has(b[1])?" on":"")+'" data-name="'+b[1].replace(/"/g,"&quot;")+'">'+(CMP.has(b[1])?CMP_T[lang][1]:CMP_T[lang][0])+'</button><button type="button" class="detailBtn" data-idx="'+B.indexOf(b)+'" onclick="event.stopPropagation();openProduct('+B.indexOf(b)+')">'+DETAIL_T[lang].details+'</button></div><div class="content"><b>🧾 '+ct[1]+'</b><div class="nutri">'+(CONTENT[b[1]]||[]).map(function(n){return '<span>'+n[0]+': <b>'+n[1]+'</b></span>'}).join("")+'</div></div><div class="bar"><div style="width:'+b[3]+'%"></div></div></div>';
 }).join("")||'<p class="sub">—</p>';
 document.getElementById("marketTitle").innerHTML='📊 '+t.market;
 document.getElementById("marketSub").textContent=t.marketSub;
@@ -570,6 +576,5 @@ var lb=document.querySelectorAll(".langs button");for(var i=0;i<lb.length;i++){(
 document.getElementById("search").oninput=function(){q=this.value.toLowerCase();render();};
 render();
 </script>
-<div id="productModal" role="dialog" aria-modal="true" aria-hidden="true"><div class="pmBackdrop" id="pmBackdrop"></div><div class="pmPanel" id="pmPanel"><button type="button" class="pmClose" id="pmClose" aria-label="Close">✕</button><div id="pmBody"></div></div></div>
-<div id="cmpBar"></div></body>
+</body>
 </html>
